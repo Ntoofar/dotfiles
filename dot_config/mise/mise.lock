@@ -74,7 +74,7 @@ url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-x8
 url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898235"
 
 [[tools."http:agy"]]
-version = "1.5.29"
+version = "1.5.30"
 backend = "http:agy"
 specifiers = ["latest"]
 
@@ -83,12 +83,12 @@ format = "tar.gz"
 rename_exe = "agy"
 
 [tools."http:agy"."platforms.linux-arm64"]
-checksum = "sha512:040fbdca9f8baac95744e03d5861229745861d694ef59c5c52d24b9fc430e31f99f3a355debac8692dde8a9f260e2a85842c9611d0df4dc52cf92149b3ec1b3b"
-url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.29-4984632496750592/linux-arm/cli_linux_arm64.tar.gz"
+checksum = "sha512:9d8cd240217558b6bfd78d1128f61972266e2da8461f1c0a099e211042847863c50bc9873232f3927b123901585faa8513375b614cd4318817452b41562f0e83"
+url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6546581994995712/linux-arm/cli_linux_arm64.tar.gz"
 
 [tools."http:agy"."platforms.linux-x64"]
-checksum = "blake3:e8e2ba8b34216d50a732e00307d1778c7698188905181a70b230402462890cd3"
-url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.29-4984632496750592/linux-x64/cli_linux_x64.tar.gz"
+checksum = "blake3:be447f9e58da2ae1e926c45591cbb9d07cb2b175097554ca14c7e1f669554b22"
+url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.30-6546581994995712/linux-x64/cli_linux_x64.tar.gz"
 
 [[tools."http:antigravity"]]
 version = "1.4.2"

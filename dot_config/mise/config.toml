@@ -30,7 +30,7 @@ rename_exe = "agy"
 [env]
 _.path = ["{{env.HOME}}/.local/share/npm/bin", "{{env.HOME}}/.go/bin"]
 GOPATH = "{{env.HOME}}/.go"
-GOPROXY = "https://goproxy.cn,direct"
+#GOPROXY = "https://goproxy.cn,direct"
 UV_DEFAULT_INDEX = "https://mirrors.aliyun.com/pypi/simple/"
 # npm owns Claude upgrades; mise owns Antigravity upgrades.
 DISABLE_AUTOUPDATER = "1"
