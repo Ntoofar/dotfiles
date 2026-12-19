@@ -119,7 +119,7 @@ try {
   for (const [i, port] of ports.entries()) {
     const outbound = main.outbounds.find(x => x.tag === `res-${port}`);
     const expectedUuid = `00000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`;
-    assert.equal(outbound.server, 'socks.example.invalid', 'read the host from the Oxylabs item, independently of the client SERVER field');
+    assert.equal(outbound.server, 'socks.example.invalid', 'read the host from the Oxylabs item, independently of the client SERVER_DMIT/SERVER_NXL fields');
     assert.equal(outbound.server_port, port);
     assert.equal(outbound.username, 'mock-oxylabs-username');
     assert.equal(outbound.password, 'mock-oxylabs-password');

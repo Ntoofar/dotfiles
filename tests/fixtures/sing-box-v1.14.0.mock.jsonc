@@ -1018,10 +1018,10 @@
       }
     },
 
-    // res proxy
+    // vps-dmit (vless)
     {
       "type": "vless",
-      "tag": "res-us-12-12-100-99-8001",
+      "tag": "dmit-vless-direct-12-12-100-99-8001",
       "server": "example.invalid",
       "server_port": 39528,
       "uuid": "00000000-0000-4000-8000-000000000001",
@@ -1049,7 +1049,7 @@
     },
     {
       "type": "vless",
-      "tag": "relay-12-12-100-99-8001",
+      "tag": "dmit-vless-relay-12-12-100-99-8001",
       "server": "example.invalid",
       "server_port": 39528,
       "uuid": "00000000-0000-4000-8000-000000000001",
@@ -1067,61 +1067,11 @@
           "short_id": "29fc1d3f0f709971"
         }
       },
-      "detour": "auto-all"
+      "detour": "relay-select"
     },
     {
       "type": "vless",
-      "tag": "res-us-9-249-28-164-8003",
-      "server": "example.invalid",
-      "server_port": 39528,
-      "uuid": "00000000-0000-4000-8000-000000000001",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.amazon.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
-          "short_id": "29fc1d3f0f709971"
-        }
-      },
-      "multiplex": {
-        "enabled": true,
-        "protocol": "smux",
-        "max_connections": 4,
-        "min_streams": 4,
-        "padding": true
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "relay-9-249-28-164-8003",
-      "server": "example.invalid",
-      "server_port": 39528,
-      "uuid": "00000000-0000-4000-8000-000000000001",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.amazon.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
-          "short_id": "29fc1d3f0f709971"
-        }
-      },
-      "detour": "auto-all"
-    },
-    {
-      "type": "vless",
-      "tag": "res-us-48-47-1-98-8004",
+      "tag": "dmit-vless-direct-9-249-28-164-8003",
       "server": "example.invalid",
       "server_port": 39528,
       "uuid": "00000000-0000-4000-8000-000000000001",
@@ -1149,7 +1099,7 @@
     },
     {
       "type": "vless",
-      "tag": "relay-48-47-1-98-8004",
+      "tag": "dmit-vless-relay-9-249-28-164-8003",
       "server": "example.invalid",
       "server_port": 39528,
       "uuid": "00000000-0000-4000-8000-000000000001",
@@ -1167,11 +1117,61 @@
           "short_id": "29fc1d3f0f709971"
         }
       },
-      "detour": "auto-all"
+      "detour": "relay-select"
     },
     {
       "type": "vless",
-      "tag": "res-us-48-47-3-96-8005",
+      "tag": "dmit-vless-direct-48-47-1-98-8004",
+      "server": "example.invalid",
+      "server_port": 39528,
+      "uuid": "00000000-0000-4000-8000-000000000001",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.amazon.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+          "short_id": "29fc1d3f0f709971"
+        }
+      },
+      "multiplex": {
+        "enabled": true,
+        "protocol": "smux",
+        "max_connections": 4,
+        "min_streams": 4,
+        "padding": true
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "dmit-vless-relay-48-47-1-98-8004",
+      "server": "example.invalid",
+      "server_port": 39528,
+      "uuid": "00000000-0000-4000-8000-000000000001",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.amazon.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+          "short_id": "29fc1d3f0f709971"
+        }
+      },
+      "detour": "relay-select"
+    },
+    {
+      "type": "vless",
+      "tag": "dmit-vless-direct-48-47-3-96-8005",
       "server": "example.invalid",
       "server_port": 39528,
       "uuid": "00000000-0000-4000-8000-000000000001",
@@ -1192,7 +1192,7 @@
     },
     {
       "type": "vless",
-      "tag": "relay-48-47-3-96-8005",
+      "tag": "dmit-vless-relay-48-47-3-96-8005",
       "server": "example.invalid",
       "server_port": 39528,
       "uuid": "00000000-0000-4000-8000-000000000001",
@@ -1210,13 +1210,13 @@
           "short_id": "29fc1d3f0f709971"
         }
       },
-      "detour": "auto-all"
+      "detour": "relay-select"
     },
 
-    // res proxy (hysteria2)
+    // vps-dmit (hysteria2)
     {
       "type": "hysteria2",
-      "tag": "hy2-us-12-12-100-99-8001",
+      "tag": "dmit-hy2-direct-12-12-100-99-8001",
       "server": "example.invalid",
       "server_port": 59528,
       "password": "00000000-0000-4000-8000-000000000001",
@@ -1228,7 +1228,7 @@
     },
     {
       "type": "hysteria2",
-      "tag": "hy2-relay-12-12-100-99-8001",
+      "tag": "dmit-hy2-relay-12-12-100-99-8001",
       "server": "example.invalid",
       "server_port": 59528,
       "password": "00000000-0000-4000-8000-000000000001",
@@ -1237,11 +1237,11 @@
         "server_name": "www.bing.com",
         "insecure": true
       },
-      "detour": "auto-all"
+      "detour": "relay-select"
     },
     {
       "type": "hysteria2",
-      "tag": "hy2-us-9-249-28-164-8003",
+      "tag": "dmit-hy2-direct-9-249-28-164-8003",
       "server": "example.invalid",
       "server_port": 59528,
       "password": "00000000-0000-4000-8000-000000000001",
@@ -1253,7 +1253,7 @@
     },
     {
       "type": "hysteria2",
-      "tag": "hy2-relay-9-249-28-164-8003",
+      "tag": "dmit-hy2-relay-9-249-28-164-8003",
       "server": "example.invalid",
       "server_port": 59528,
       "password": "00000000-0000-4000-8000-000000000001",
@@ -1262,11 +1262,11 @@
         "server_name": "www.bing.com",
         "insecure": true
       },
-      "detour": "auto-all"
+      "detour": "relay-select"
     },
     {
       "type": "hysteria2",
-      "tag": "hy2-us-48-47-1-98-8004",
+      "tag": "dmit-hy2-direct-48-47-1-98-8004",
       "server": "example.invalid",
       "server_port": 59528,
       "password": "00000000-0000-4000-8000-000000000001",
@@ -1278,7 +1278,7 @@
     },
     {
       "type": "hysteria2",
-      "tag": "hy2-relay-48-47-1-98-8004",
+      "tag": "dmit-hy2-relay-48-47-1-98-8004",
       "server": "example.invalid",
       "server_port": 59528,
       "password": "00000000-0000-4000-8000-000000000001",
@@ -1287,11 +1287,11 @@
         "server_name": "www.bing.com",
         "insecure": true
       },
-      "detour": "auto-all"
+      "detour": "relay-select"
     },
     {
       "type": "hysteria2",
-      "tag": "hy2-us-48-47-3-96-8005",
+      "tag": "dmit-hy2-direct-48-47-3-96-8005",
       "server": "example.invalid",
       "server_port": 59528,
       "password": "00000000-0000-4000-8000-000000000001",
@@ -1303,7 +1303,7 @@
     },
     {
       "type": "hysteria2",
-      "tag": "hy2-relay-48-47-3-96-8005",
+      "tag": "dmit-hy2-relay-48-47-3-96-8005",
       "server": "example.invalid",
       "server_port": 59528,
       "password": "00000000-0000-4000-8000-000000000001",
@@ -1312,7 +1312,304 @@
         "server_name": "www.bing.com",
         "insecure": true
       },
-      "detour": "auto-all"
+      "detour": "relay-select"
+    },
+
+    // vps-nxl (vless)
+    {
+      "type": "vless",
+      "tag": "nxl-vless-direct-12-12-100-99-8001",
+      "server": "nxl.example.invalid",
+      "server_port": 39528,
+      "uuid": "00000000-0000-4000-8000-000000000001",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.amazon.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+          "short_id": "29fc1d3f0f709971"
+        }
+      },
+      "multiplex": {
+        "enabled": true,
+        "protocol": "smux",
+        "max_connections": 4,
+        "min_streams": 4,
+        "padding": true
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "nxl-vless-relay-12-12-100-99-8001",
+      "server": "nxl.example.invalid",
+      "server_port": 39528,
+      "uuid": "00000000-0000-4000-8000-000000000001",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.amazon.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+          "short_id": "29fc1d3f0f709971"
+        }
+      },
+      "detour": "relay-select"
+    },
+    {
+      "type": "vless",
+      "tag": "nxl-vless-direct-9-249-28-164-8003",
+      "server": "nxl.example.invalid",
+      "server_port": 39528,
+      "uuid": "00000000-0000-4000-8000-000000000001",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.amazon.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+          "short_id": "29fc1d3f0f709971"
+        }
+      },
+      "multiplex": {
+        "enabled": true,
+        "protocol": "smux",
+        "max_connections": 4,
+        "min_streams": 4,
+        "padding": true
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "nxl-vless-relay-9-249-28-164-8003",
+      "server": "nxl.example.invalid",
+      "server_port": 39528,
+      "uuid": "00000000-0000-4000-8000-000000000001",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.amazon.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+          "short_id": "29fc1d3f0f709971"
+        }
+      },
+      "detour": "relay-select"
+    },
+    {
+      "type": "vless",
+      "tag": "nxl-vless-direct-48-47-1-98-8004",
+      "server": "nxl.example.invalid",
+      "server_port": 39528,
+      "uuid": "00000000-0000-4000-8000-000000000001",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.amazon.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+          "short_id": "29fc1d3f0f709971"
+        }
+      },
+      "multiplex": {
+        "enabled": true,
+        "protocol": "smux",
+        "max_connections": 4,
+        "min_streams": 4,
+        "padding": true
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "nxl-vless-relay-48-47-1-98-8004",
+      "server": "nxl.example.invalid",
+      "server_port": 39528,
+      "uuid": "00000000-0000-4000-8000-000000000001",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.amazon.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+          "short_id": "29fc1d3f0f709971"
+        }
+      },
+      "detour": "relay-select"
+    },
+    {
+      "type": "vless",
+      "tag": "nxl-vless-direct-48-47-3-96-8005",
+      "server": "nxl.example.invalid",
+      "server_port": 39528,
+      "uuid": "00000000-0000-4000-8000-000000000001",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.amazon.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+          "short_id": "29fc1d3f0f709971"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "nxl-vless-relay-48-47-3-96-8005",
+      "server": "nxl.example.invalid",
+      "server_port": 39528,
+      "uuid": "00000000-0000-4000-8000-000000000001",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.amazon.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+          "short_id": "29fc1d3f0f709971"
+        }
+      },
+      "detour": "relay-select"
+    },
+
+    // vps-nxl (hysteria2)
+    {
+      "type": "hysteria2",
+      "tag": "nxl-hy2-direct-12-12-100-99-8001",
+      "server": "nxl.example.invalid",
+      "server_port": 59528,
+      "password": "00000000-0000-4000-8000-000000000001",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "nxl-hy2-relay-12-12-100-99-8001",
+      "server": "nxl.example.invalid",
+      "server_port": 59528,
+      "password": "00000000-0000-4000-8000-000000000001",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      },
+      "detour": "relay-select"
+    },
+    {
+      "type": "hysteria2",
+      "tag": "nxl-hy2-direct-9-249-28-164-8003",
+      "server": "nxl.example.invalid",
+      "server_port": 59528,
+      "password": "00000000-0000-4000-8000-000000000001",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "nxl-hy2-relay-9-249-28-164-8003",
+      "server": "nxl.example.invalid",
+      "server_port": 59528,
+      "password": "00000000-0000-4000-8000-000000000001",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      },
+      "detour": "relay-select"
+    },
+    {
+      "type": "hysteria2",
+      "tag": "nxl-hy2-direct-48-47-1-98-8004",
+      "server": "nxl.example.invalid",
+      "server_port": 59528,
+      "password": "00000000-0000-4000-8000-000000000001",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "nxl-hy2-relay-48-47-1-98-8004",
+      "server": "nxl.example.invalid",
+      "server_port": 59528,
+      "password": "00000000-0000-4000-8000-000000000001",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      },
+      "detour": "relay-select"
+    },
+    {
+      "type": "hysteria2",
+      "tag": "nxl-hy2-direct-48-47-3-96-8005",
+      "server": "nxl.example.invalid",
+      "server_port": 59528,
+      "password": "00000000-0000-4000-8000-000000000001",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "nxl-hy2-relay-48-47-3-96-8005",
+      "server": "nxl.example.invalid",
+      "server_port": 59528,
+      "password": "00000000-0000-4000-8000-000000000001",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      },
+      "detour": "relay-select"
     },
 
     {
@@ -1366,30 +1663,105 @@
       "idle_timeout": "30m",
       "interrupt_exist_connections": false
     },
+    {
+      "type": "selector",
+      "tag": "relay-select",
+      "outbounds": [
+        "auto-all",
+        "auto-hk",
+        "auto-us",
+        "R1-0|HK", "R1-1|HK",
+        "R2-1|HK", "R2-2|HK", "R2-3|HK", "R2-4|HK", "R2-5|HK", "R2-6|HK",
+        "R3-1|HK", "R3-2|HK",
+        "R4-1|TW", "R4-2|TW", "R4-3|TW", "R4-4|TW",
+        "R5-1|JP", "R5-2|JP", "R5-3|JP", "R5-4|JP", "R5-5|JP",
+        "R6-1|US", "R6-2|US", "R6-3|US", "R6-4|US", "R6-5|US",
+        "R7-1|UK",
+        "R8-2|KR", "R8-3|RU", "R8-4|MY",
+        "R9-1|SG", "R9-2|SG", "R9-3|SG", "R9-4|SG",
+        "D1-1|HK", "D1-2|HK", "D1-3|HK", "D1-4|TW", "D1-5|TW", "D1-6|US"
+      ],
+      "default": "auto-all"
+    },
+    {
+      "type": "urltest",
+      "tag": "vps-auto",
+      "outbounds": [
+        "dmit-vless-relay-48-47-3-96-8005",
+        "dmit-vless-direct-48-47-3-96-8005",
+        "dmit-hy2-relay-48-47-3-96-8005",
+        "dmit-hy2-direct-48-47-3-96-8005",
+        "nxl-vless-relay-48-47-3-96-8005",
+        "nxl-vless-direct-48-47-3-96-8005",
+        "nxl-hy2-relay-48-47-3-96-8005",
+        "nxl-hy2-direct-48-47-3-96-8005"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50,
+      "idle_timeout": "30m",
+      "interrupt_exist_connections": false
+    },
+    {
+      "type": "selector",
+      "tag": "vps-dmit",
+      "outbounds": [
+        "dmit-vless-relay-48-47-3-96-8005",
+        "dmit-vless-relay-48-47-1-98-8004",
+        "dmit-vless-relay-12-12-100-99-8001",
+        "dmit-vless-relay-9-249-28-164-8003",
+
+        "dmit-vless-direct-48-47-3-96-8005",
+        "dmit-vless-direct-48-47-1-98-8004",
+        "dmit-vless-direct-12-12-100-99-8001",
+        "dmit-vless-direct-9-249-28-164-8003",
+
+        "dmit-hy2-relay-48-47-3-96-8005",
+        "dmit-hy2-relay-48-47-1-98-8004",
+        "dmit-hy2-relay-12-12-100-99-8001",
+        "dmit-hy2-relay-9-249-28-164-8003",
+
+        "dmit-hy2-direct-48-47-3-96-8005",
+        "dmit-hy2-direct-48-47-1-98-8004",
+        "dmit-hy2-direct-12-12-100-99-8001",
+        "dmit-hy2-direct-9-249-28-164-8003"
+      ],
+      "default": "dmit-vless-relay-48-47-3-96-8005"
+    },
+    {
+      "type": "selector",
+      "tag": "vps-nxl",
+      "outbounds": [
+        "nxl-vless-relay-48-47-3-96-8005",
+        "nxl-vless-relay-48-47-1-98-8004",
+        "nxl-vless-relay-12-12-100-99-8001",
+        "nxl-vless-relay-9-249-28-164-8003",
+
+        "nxl-vless-direct-48-47-3-96-8005",
+        "nxl-vless-direct-48-47-1-98-8004",
+        "nxl-vless-direct-12-12-100-99-8001",
+        "nxl-vless-direct-9-249-28-164-8003",
+
+        "nxl-hy2-relay-48-47-3-96-8005",
+        "nxl-hy2-relay-48-47-1-98-8004",
+        "nxl-hy2-relay-12-12-100-99-8001",
+        "nxl-hy2-relay-9-249-28-164-8003",
+
+        "nxl-hy2-direct-48-47-3-96-8005",
+        "nxl-hy2-direct-48-47-1-98-8004",
+        "nxl-hy2-direct-12-12-100-99-8001",
+        "nxl-hy2-direct-9-249-28-164-8003"
+      ],
+      "default": "nxl-vless-relay-48-47-3-96-8005"
+    },
 
     {
       "type": "selector",
       "tag": "res-select",
       "outbounds": [
-        "relay-48-47-3-96-8005",
-        "relay-48-47-1-98-8004",
-        "relay-12-12-100-99-8001",
-        "relay-9-249-28-164-8003",
-
-        "res-us-48-47-3-96-8005",
-        "res-us-48-47-1-98-8004",
-        "res-us-12-12-100-99-8001",
-        "res-us-9-249-28-164-8003",
-
-        "hy2-relay-48-47-3-96-8005",
-        "hy2-relay-48-47-1-98-8004",
-        "hy2-relay-12-12-100-99-8001",
-        "hy2-relay-9-249-28-164-8003",
-
-        "hy2-us-48-47-3-96-8005",
-        "hy2-us-48-47-1-98-8004",
-        "hy2-us-12-12-100-99-8001",
-        "hy2-us-9-249-28-164-8003",
+        "vps-dmit",
+        "vps-nxl",
+        "vps-auto",
 
         "R1-0|HK", "R1-1|HK",
         "R2-1|HK", "R2-2|HK", "R2-3|HK", "R2-4|HK", "R2-5|HK", "R2-6|HK",
@@ -1405,7 +1777,7 @@
         "auto-hk",
         "auto-all"
       ],
-      "default": "relay-48-47-3-96-8005"
+      "default": "vps-dmit"
     }
   ],
 

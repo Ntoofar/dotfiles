@@ -232,13 +232,22 @@ For a login password, native syntax is
 Do not use that expression to persist a PAT in Git config. No custom Git
 credential helper is managed here; Git authentication remains machine-local.
 
-- `proxy:sing-box`: `UUID-8001`, `UUID-8003`, `UUID-8004`, `UUID-8005`, `SERVER`,
-  and `PUBLIC_KEY` custom fields. The server and public key are shared by the
-  REALITY VLESS outbounds (port `39528`). The same four UUID fields are reused
-  as passwords for the Hysteria2 outbounds (port `59528`), which connect with
-  TLS `server_name: "www.bing.com"` and `insecure: true` for the VPS self-signed
-  certificate. A changed server/key can require corresponding TLS server-name or
-  port changes; engine validation does not prove remote connectivity.
+- `proxy:sing-box`: `UUID-8001`, `UUID-8003`, `UUID-8004`, `UUID-8005`, `SERVER_DMIT`,
+  `SERVER_NXL`, and `PUBLIC_KEY` custom fields. `SERVER_DMIT` targets `vps-dmit`
+  (default) and `SERVER_NXL` targets `vps-nxl`; both share `PUBLIC_KEY`, the
+  REALITY VLESS outbounds (port `39528`), and the Hysteria2 outbounds (port
+  `59528`, reusing the four UUID fields as passwords with TLS
+  `server_name: "www.bing.com"` and `insecure: true` for the VPS self-signed
+  certificates). Client configs group them under nested selectors `vps-dmit` and
+  `vps-nxl`, plus `vps-auto` (`urltest` across all eight `8005` paths of both
+  VPSes), inside `res-select`. Outbound tags follow
+  `<dmit|nxl>-<vless|hy2>-<direct|relay>-*`, and all `*-relay-*` outbounds
+  detour through the selectable `relay-select` group (`auto-all` default on
+  desktop, `auto-us` default on iOS). If `SERVER_DMIT` or `SERVER_NXL` is ever a hostname
+  instead of an IP literal, add explicit `domain_resolver` to avoid DNS
+  resolution loops through `dns-proxy`. A changed server/key can require
+  corresponding TLS server-name or port changes; engine validation does not
+  prove remote connectivity.
 - `proxy:yiyonex`: the `PASSWORD` custom field supplies the R6-5 Trojan outbound
   password. Missing, empty, nonstring, or duplicate `PASSWORD` fields fail rendering.
 
@@ -267,9 +276,10 @@ The source directory `dot_config/private_sing-box/private_server/` renders to
 `~/.config/sing-box/server/`, containing `config.json`,
 `conf/VLESS-REALITY-x9528.json` (TCP port `39528`), and
 `conf/Hysteria2-x9528.json` (UDP port `59528`). Both directories are private
-(0700), and all three files are private (0600). The rendered directory can be
-copied directly to the VPS while resolving credentials from `proxy:sing-box`
-and `oxylabs:residential-ip`.
+(0700), and all three files are private (0600). The rendered directory is
+shared across both VPSes (`vps-dmit` and `vps-nxl`) and can be copied directly
+to each VPS while resolving credentials from `proxy:sing-box` and
+`oxylabs:residential-ip`.
 
 Both inbounds share the existing four `UUID-8001`, `UUID-8003`, `UUID-8004`, and
 `UUID-8005` fields with the clients so `auth_user` routing stays identical across
@@ -286,7 +296,7 @@ The base server template reads the shared SOCKS credentials from the existing
 `oxylabs:residential-ip` item's custom field `SERVER`, `login.username`, and
 `login.password`. These values are used by all four outbounds (ports 8001, 8003,
 8004, and 8005); ports remain unchanged. The Oxylabs `SERVER` is separate from
-the client endpoint `SERVER` in `proxy:sing-box`. No per-port SOCKS custom fields
+the client endpoints `SERVER_DMIT`/`SERVER_NXL` in `proxy:sing-box`. No per-port SOCKS custom fields
 or import command are needed. Missing/empty/nonstring host or login values,
 duplicate `SERVER` custom fields, and wrong/deleted items fail
 rendering before any credentials are output. Values are JSON-escaped.

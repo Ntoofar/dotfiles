@@ -53,8 +53,28 @@ if (process.env.MOCK_BW_SERVER) {
     }
   }
 }
-fields.push({name:'SERVER', value:process.env.MOCK_BW_CASE === 'escape' ? 'a"b\\c' : 'example.invalid'}, {name:'PUBLIC_KEY', value:Buffer.alloc(32, 1).toString('base64url')});
+fields.push(
+  {name:'SERVER_DMIT', value:process.env.MOCK_BW_CASE === 'escape' ? 'a"b\\c' : 'example.invalid'},
+  {name:'SERVER_NXL', value:process.env.MOCK_BW_CASE === 'escape' ? 'nxl"b\\c' : 'nxl.example.invalid'},
+  {name:'PUBLIC_KEY', value:Buffer.alloc(32, 1).toString('base64url')},
+);
 if (process.env.MOCK_BW_CASE === 'missing' && !process.env.MOCK_BW_SERVER) fields.pop();
+if (process.env.MOCK_BW_CASE === 'missing-server-dmit') {
+  const index = fields.findIndex(x => x.name === 'SERVER_DMIT');
+  if (index >= 0) fields.splice(index, 1);
+}
+if (process.env.MOCK_BW_CASE === 'empty-server-dmit') {
+  const entry = fields.find(x => x.name === 'SERVER_DMIT');
+  if (entry) entry.value = '';
+}
+if (process.env.MOCK_BW_CASE === 'missing-server-nxl') {
+  const index = fields.findIndex(x => x.name === 'SERVER_NXL');
+  if (index >= 0) fields.splice(index, 1);
+}
+if (process.env.MOCK_BW_CASE === 'empty-server-nxl') {
+  const entry = fields.find(x => x.name === 'SERVER_NXL');
+  if (entry) entry.value = '';
+}
 if (process.env.MOCK_BW_CASE === 'duplicate') fields.push(fields[0]);
 const item = {name:process.env.MOCK_BW_CASE === 'wrong' ? 'wrong-item' : 'proxy:sing-box', fields};
 if (process.env.MOCK_BW_CASE === 'deleted') item.deletedDate = '2026-01-01';

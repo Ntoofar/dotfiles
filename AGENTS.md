@@ -74,19 +74,24 @@ dependency lifecycle scripts merely to validate a documentation/source change.
 - Sing-box sources: `dot_config/private_sing-box/private_config.json.tmpl`
   (desktop) and `private_config.ios.json.tmpl` (iOS).
   Item `proxy:sing-box` supplies fields `UUID-8001`, `UUID-8003`, `UUID-8004`,
-  `UUID-8005`, `SERVER`, and `PUBLIC_KEY` (VLESS-REALITY on port `39528`;
-  Hysteria2 reuses the four UUID fields as passwords on port `59528` with
-  `server_name: "www.bing.com"` and `insecure: true`). Validate schema
+  `UUID-8005`, `SERVER_DMIT` (`vps-dmit`, default), `SERVER_NXL` (`vps-nxl`), and
+  `PUBLIC_KEY` (VLESS-REALITY on port `39528`; Hysteria2 reuses the four UUID
+  fields as passwords on port `59528` with `server_name: "www.bing.com"` and
+  `insecure: true`). Clients switch via nested `vps-dmit`, `vps-nxl`, and
+  `vps-auto` (`urltest` across all eight `8005` paths) under `res-select`,
+  with `<dmit|nxl>-<vless|hy2>-<direct|relay>-*` tags and `relay-select` as the
+  detour target for `*-relay-*`. Validate schema
   compatibility whenever the manual executable version or template changes.
   Preserve the reference profile's JSONC comments and formatting during
   migration; replace credential literals only. Test both parsed settings and
   complete mock-rendered text against the sanitized JSONC fixture.
   Server sources live in `dot_config/private_sing-box/private_server/` and render
-  under `~/.config/sing-box/server` (ready to copy directly to the VPS):
+  under `~/.config/sing-box/server` (shared across both `vps-dmit` and `vps-nxl`,
+  ready to copy directly to each VPS):
   `config.json`, `conf/VLESS-REALITY-x9528.json` (port `39528`, also requires
   existing `PRIVATE_KEY`), and `conf/Hysteria2-x9528.json` (port `59528`, reuses
   `UUID-8001`..`UUID-8005` and keeps `/etc/sing-box/bin/tls.{cer,key}`).
-  Do not invent additional vault fields.
+  Do not invent additional vault fields beyond `SERVER_NXL`.
   The base server template reads custom field `SERVER` and the shared
   `login.username`/`login.password` from `oxylabs:residential-ip` for all four
   SOCKS outbounds. Keep ports unchanged and JSON-escape all three values.

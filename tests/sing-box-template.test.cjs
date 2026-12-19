@@ -8,6 +8,16 @@ const root = process.argv[2] || path.resolve(__dirname, '..');
 const template = fs.readFileSync(path.join(root, 'dot_config/private_sing-box/private_config.json.tmpl'), 'utf8');
 const iosTemplate = fs.readFileSync(path.join(root, 'dot_config/private_sing-box/private_config.ios.json.tmpl'), 'utf8');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sing-box-template-'));
+const expectedAutoTags = [
+  'dmit-vless-relay-48-47-3-96-8005',
+  'dmit-vless-direct-48-47-3-96-8005',
+  'dmit-hy2-relay-48-47-3-96-8005',
+  'dmit-hy2-direct-48-47-3-96-8005',
+  'nxl-vless-relay-48-47-3-96-8005',
+  'nxl-vless-direct-48-47-3-96-8005',
+  'nxl-hy2-relay-48-47-3-96-8005',
+  'nxl-hy2-direct-48-47-3-96-8005',
+];
 try {
   const config = path.join(dir, 'chezmoi.toml');
   fs.writeFileSync(config, '[bitwarden]\ncommand = ' + JSON.stringify(path.join(root, 'tests/fixtures/bw-mock.cjs')) + '\n', {mode:0o600});
@@ -61,21 +71,25 @@ try {
   assert.equal(tun.auto_route, true, 'auto_redirect requires auto_route');
   assert.equal(tun.auto_redirect, true, 'enable Linux TUN auto redirect');
   const vlessOutbounds = rendered.outbounds.filter(x => x.type === 'vless');
-  assert.equal(vlessOutbounds.length, 8);
-  assert.equal(vlessOutbounds.filter(x => !x.detour).length, 4);
-  assert.equal(vlessOutbounds.filter(x => x.detour === 'auto-all').length, 4);
+  assert.equal(vlessOutbounds.length, 16);
+  assert.equal(vlessOutbounds.filter(x => x.tag.startsWith('dmit-')).length, 8);
+  assert.equal(vlessOutbounds.filter(x => x.tag.startsWith('nxl-')).length, 8);
+  assert.equal(vlessOutbounds.filter(x => /^(?:dmit|nxl)-vless-direct-/.test(x.tag) && !x.detour).length, 8);
+  assert.equal(vlessOutbounds.filter(x => /^(?:dmit|nxl)-vless-relay-/.test(x.tag) && x.detour === 'relay-select').length, 8);
   for (const x of vlessOutbounds) {
     assert.equal(x.uuid, '00000000-0000-4000-8000-000000000001');
-    assert.equal(x.server, 'example.invalid');
+    assert.equal(x.server, x.tag.startsWith('dmit-') ? 'example.invalid' : 'nxl.example.invalid');
     assert.equal(x.server_port, 39528);
   }
   const hy2Outbounds = rendered.outbounds.filter(x => x.type === 'hysteria2');
-  assert.equal(hy2Outbounds.length, 8);
-  assert.equal(hy2Outbounds.filter(x => !x.detour).length, 4);
-  assert.equal(hy2Outbounds.filter(x => x.detour === 'auto-all').length, 4);
+  assert.equal(hy2Outbounds.length, 16);
+  assert.equal(hy2Outbounds.filter(x => x.tag.startsWith('dmit-')).length, 8);
+  assert.equal(hy2Outbounds.filter(x => x.tag.startsWith('nxl-')).length, 8);
+  assert.equal(hy2Outbounds.filter(x => /^(?:dmit|nxl)-hy2-direct-/.test(x.tag) && !x.detour).length, 8);
+  assert.equal(hy2Outbounds.filter(x => /^(?:dmit|nxl)-hy2-relay-/.test(x.tag) && x.detour === 'relay-select').length, 8);
   for (const x of hy2Outbounds) {
     assert.equal(x.password, '00000000-0000-4000-8000-000000000001');
-    assert.equal(x.server, 'example.invalid');
+    assert.equal(x.server, x.tag.startsWith('dmit-') ? 'example.invalid' : 'nxl.example.invalid');
     assert.equal(x.server_port, 59528);
     assert.equal(x.tls.enabled, true);
     assert.equal(x.tls.server_name, 'www.bing.com');
@@ -83,16 +97,45 @@ try {
     assert.equal(x.multiplex, undefined);
     assert.equal(x.tls.utls, undefined);
   }
+  const desktopRelaySelect = rendered.outbounds.find(x => x.tag === 'relay-select');
+  assert.equal(desktopRelaySelect.type, 'selector');
+  assert.equal(desktopRelaySelect.default, 'auto-all');
+  for (const tag of ['auto-all', 'auto-hk', 'auto-us']) {
+    assert.ok(desktopRelaySelect.outbounds.includes(tag), 'relay-select missing ' + tag);
+  }
+  const desktopDmit = rendered.outbounds.find(x => x.tag === 'vps-dmit');
+  assert.equal(desktopDmit.type, 'selector');
+  assert.equal(desktopDmit.default, 'dmit-vless-relay-48-47-3-96-8005');
+  assert.equal(desktopDmit.outbounds.length, 16);
+  assert.ok(desktopDmit.outbounds.every(tag => tag.startsWith('dmit-')));
+  const desktopNl = rendered.outbounds.find(x => x.tag === 'vps-nxl');
+  assert.equal(desktopNl.type, 'selector');
+  assert.equal(desktopNl.default, 'nxl-vless-relay-48-47-3-96-8005');
+  assert.equal(desktopNl.outbounds.length, 16);
+  assert.ok(desktopNl.outbounds.every(tag => tag.startsWith('nxl-')));
+  const desktopAuto = rendered.outbounds.find(x => x.tag === 'vps-auto');
+  assert.equal(desktopAuto.type, 'urltest');
+  assert.deepEqual(desktopAuto.outbounds, expectedAutoTags);
   const desktopSelector = rendered.outbounds.find(x => x.tag === 'res-select');
-  for (const x of hy2Outbounds) {
-    assert.ok(desktopSelector.outbounds.includes(x.tag), 'selector missing ' + x.tag);
+  assert.equal(desktopSelector.default, 'vps-dmit');
+  for (const tag of ['vps-dmit', 'vps-nxl', 'vps-auto']) {
+    assert.ok(desktopSelector.outbounds.includes(tag), 'selector missing ' + tag);
   }
   const geoipCn = rendered.route.rule_set.find(x => x.tag === 'geoip-cn');
   assert.equal(geoipCn.initial_path, path.join(os.homedir(), '.config/sing-box/rule-set/geoip-cn.srs'));
-  for (const testCase of ['missing', 'duplicate']) assert.notEqual(run(testCase).status, 0);
+  for (const testCase of ['missing', 'missing-server-dmit', 'empty-server-dmit', 'missing-server-nxl', 'empty-server-nxl', 'duplicate']) {
+    const failedDesktop = run(testCase);
+    assert.notEqual(failedDesktop.status, 0, 'desktop must reject ' + testCase);
+    assert.equal(failedDesktop.stdout, '', 'desktop must fail before output for ' + testCase);
+    const failedIos = run(testCase, iosTemplate);
+    assert.notEqual(failedIos.status, 0, 'iOS must reject ' + testCase);
+    assert.equal(failedIos.stdout, '', 'iOS must fail before output for ' + testCase);
+  }
   const escaped = parse(run('escape').stdout);
-  assert.equal(escaped.outbounds.find(x => x.type === 'vless').server, 'a"b\\c');
-  assert.equal(escaped.outbounds.find(x => x.type === 'hysteria2').server, 'a"b\\c');
+  assert.equal(escaped.outbounds.find(x => x.type === 'vless' && x.tag.startsWith('dmit-')).server, 'a"b\\c');
+  assert.equal(escaped.outbounds.find(x => x.type === 'hysteria2' && x.tag.startsWith('dmit-')).server, 'a"b\\c');
+  assert.equal(escaped.outbounds.find(x => x.type === 'vless' && x.tag.startsWith('nxl-')).server, 'nxl"b\\c');
+  assert.equal(escaped.outbounds.find(x => x.type === 'hysteria2' && x.tag.startsWith('nxl-')).server, 'nxl"b\\c');
   // Engine check may initialize logs/state. Keep those paths temporary instead
   // of writing privileged runtime paths from the production-equivalent profile.
   const checkConfigPath = path.join(dir, 'check.json');
@@ -114,19 +157,24 @@ try {
   const iosRendered = parse(iosResult.stdout);
   assert.deepEqual(parse(fs.readFileSync(nativeIosConfig, 'utf8')), iosRendered);
   const iosVless = iosRendered.outbounds.filter(x => x.type === 'vless');
-  assert.equal(iosVless.length, 4);
-  assert.equal(iosVless.filter(x => !x.detour).length, 2);
-  assert.equal(iosVless.filter(x => x.detour === 'auto-us').length, 2);
+  assert.equal(iosVless.length, 8);
+  assert.equal(iosVless.filter(x => x.tag.startsWith('dmit-')).length, 4);
+  assert.equal(iosVless.filter(x => x.tag.startsWith('nxl-')).length, 4);
+  assert.equal(iosVless.filter(x => /^(?:dmit|nxl)-vless-direct-/.test(x.tag) && !x.detour).length, 4);
+  assert.equal(iosVless.filter(x => /^(?:dmit|nxl)-vless-relay-/.test(x.tag) && x.detour === 'relay-select').length, 4);
   for (const x of iosVless) {
+    assert.equal(x.server, x.tag.startsWith('dmit-') ? 'example.invalid' : 'nxl.example.invalid');
     assert.equal(x.server_port, 39528);
   }
   const iosHy2 = iosRendered.outbounds.filter(x => x.type === 'hysteria2');
-  assert.equal(iosHy2.length, 4);
-  assert.equal(iosHy2.filter(x => !x.detour).length, 2);
-  assert.equal(iosHy2.filter(x => x.detour === 'auto-us').length, 2);
+  assert.equal(iosHy2.length, 8);
+  assert.equal(iosHy2.filter(x => x.tag.startsWith('dmit-')).length, 4);
+  assert.equal(iosHy2.filter(x => x.tag.startsWith('nxl-')).length, 4);
+  assert.equal(iosHy2.filter(x => /^(?:dmit|nxl)-hy2-direct-/.test(x.tag) && !x.detour).length, 4);
+  assert.equal(iosHy2.filter(x => /^(?:dmit|nxl)-hy2-relay-/.test(x.tag) && x.detour === 'relay-select').length, 4);
   for (const x of iosHy2) {
     assert.equal(x.password, '00000000-0000-4000-8000-000000000001');
-    assert.equal(x.server, 'example.invalid');
+    assert.equal(x.server, x.tag.startsWith('dmit-') ? 'example.invalid' : 'nxl.example.invalid');
     assert.equal(x.server_port, 59528);
     assert.equal(x.tls.enabled, true);
     assert.equal(x.tls.server_name, 'www.bing.com');
@@ -134,9 +182,27 @@ try {
     assert.equal(x.multiplex, undefined);
     assert.equal(x.tls.utls, undefined);
   }
+  const iosRelaySelect = iosRendered.outbounds.find(x => x.tag === 'relay-select');
+  assert.equal(iosRelaySelect.type, 'selector');
+  assert.equal(iosRelaySelect.default, 'auto-us');
+  assert.deepEqual(iosRelaySelect.outbounds, ['auto-us', 'R6-1|US', 'R6-2|US', 'R6-3|US', 'R6-4|US', 'R6-5|US']);
+  const iosDmit = iosRendered.outbounds.find(x => x.tag === 'vps-dmit');
+  assert.equal(iosDmit.type, 'selector');
+  assert.equal(iosDmit.default, 'dmit-vless-relay-48-47-3-96-8005');
+  assert.equal(iosDmit.outbounds.length, 8);
+  assert.ok(iosDmit.outbounds.every(tag => tag.startsWith('dmit-')));
+  const iosNl = iosRendered.outbounds.find(x => x.tag === 'vps-nxl');
+  assert.equal(iosNl.type, 'selector');
+  assert.equal(iosNl.default, 'nxl-vless-relay-48-47-3-96-8005');
+  assert.equal(iosNl.outbounds.length, 8);
+  assert.ok(iosNl.outbounds.every(tag => tag.startsWith('nxl-')));
+  const iosAuto = iosRendered.outbounds.find(x => x.tag === 'vps-auto');
+  assert.equal(iosAuto.type, 'urltest');
+  assert.deepEqual(iosAuto.outbounds, expectedAutoTags);
   const iosSelector = iosRendered.outbounds.find(x => x.tag === 'res-select');
-  for (const x of iosHy2) {
-    assert.ok(iosSelector.outbounds.includes(x.tag), 'iOS selector missing ' + x.tag);
+  assert.equal(iosSelector.default, 'vps-dmit');
+  for (const tag of ['vps-dmit', 'vps-nxl', 'vps-auto']) {
+    assert.ok(iosSelector.outbounds.includes(tag), 'iOS selector missing ' + tag);
   }
   const iosCheckPath = path.join(dir, 'check-ios.json');
   fs.writeFileSync(iosCheckPath, iosResult.stdout, {mode:0o600});
