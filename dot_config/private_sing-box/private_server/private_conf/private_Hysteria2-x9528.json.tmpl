@@ -1,0 +1,49 @@
+{{- $item := bitwarden "item" "proxy:sing-box" -}}
+{{- if ne $item.name "proxy:sing-box" -}}{{- fail "Unexpected sing-box Bitwarden item" -}}{{- end -}}
+{{- if index $item "deletedDate" -}}{{- fail "Sing-box Bitwarden item is deleted" -}}{{- end -}}
+{{- $fields := dict -}}
+{{- range $item.fields -}}
+  {{- if hasKey $fields .name -}}{{- fail "Duplicate sing-box Bitwarden field" -}}{{- end -}}
+  {{- $_ := set $fields .name .value -}}
+{{- end -}}
+{{- $missing := list -}}
+{{- range list "UUID-8001" "UUID-8003" "UUID-8004" "UUID-8005" -}}
+  {{- if or (not (kindIs "string" (index $fields .))) (not (index $fields .)) -}}{{- $missing = append $missing . -}}{{- end -}}
+{{- end -}}
+{{- if $missing -}}{{- fail (printf "Missing or empty custom fields in Bitwarden item proxy:sing-box: %s. Populate them in Bitwarden, then rerun apply --secrets." (join ", " $missing)) -}}{{- end -}}
+{
+  "inbounds": [
+    {
+      "tag": "Hysteria2-x9528",
+      "type": "hysteria2",
+      "listen": "::",
+      "listen_port": 59528,
+      "users": [
+        {
+          "name": "res-us-12-12-100-99-8001",
+          "password": {{ index $fields "UUID-8001" | toJson }}
+        },
+        {
+          "name": "res-us-9-249-28-164-8003",
+          "password": {{ index $fields "UUID-8003" | toJson }}
+        },
+        {
+          "name": "res-us-48-47-1-98-8004",
+          "password": {{ index $fields "UUID-8004" | toJson }}
+        },
+        {
+          "name": "res-us-48-47-3-96-8005",
+          "password": {{ index $fields "UUID-8005" | toJson }}
+        }
+      ],
+      "tls": {
+        "enabled": true,
+        "alpn": [
+          "h3"
+        ],
+        "key_path": "/etc/sing-box/bin/tls.key",
+        "certificate_path": "/etc/sing-box/bin/tls.cer"
+      }
+    }
+  ]
+}

@@ -233,9 +233,11 @@ Do not use that expression to persist a PAT in Git config. No custom Git
 credential helper is managed here; Git authentication remains machine-local.
 
 - `proxy:sing-box`: `UUID-8001`, `UUID-8003`, `UUID-8004`, `UUID-8005`, `SERVER`,
-  and `PUBLIC_KEY` custom fields. The server and public key are shared by those four
-  REALITY VLESS outbounds. Existing ports, TLS server names, and routing remain
-  unchanged. A changed server/key can require corresponding TLS server-name or
+  and `PUBLIC_KEY` custom fields. The server and public key are shared by the
+  REALITY VLESS outbounds (port `39528`). The same four UUID fields are reused
+  as passwords for the Hysteria2 outbounds (port `59528`), which connect with
+  TLS `server_name: "www.bing.com"` and `insecure: true` for the VPS self-signed
+  certificate. A changed server/key can require corresponding TLS server-name or
   port changes; engine validation does not prove remote connectivity.
 - `proxy:yiyonex`: the `PASSWORD` custom field supplies the R6-5 Trojan outbound
   password. Missing, empty, nonstring, or duplicate `PASSWORD` fields fail rendering.
@@ -262,14 +264,24 @@ unset BW_SESSION
 ### Sing-box server
 
 The source directory `dot_config/private_sing-box/private_server/` renders to
-`~/.config/sing-box/server/`, containing `config.json` and
-`conf/VLESS-REALITY-9528.json`. Both directories are private (0700), and both
-files are private (0600). The templates preserve the original server profile's
-settings and formatting while resolving credentials from `proxy:sing-box`.
+`~/.config/sing-box/server/`, containing `config.json`,
+`conf/VLESS-REALITY-x9528.json` (TCP port `39528`), and
+`conf/Hysteria2-x9528.json` (UDP port `59528`). Both directories are private
+(0700), and all three files are private (0600). The rendered directory can be
+copied directly to the VPS while resolving credentials from `proxy:sing-box`
+and `oxylabs:residential-ip`.
 
-The inbound shares the existing four `UUID-8001`, `UUID-8003`, `UUID-8004`, and
-`UUID-8005` fields with the client. It uses the existing `PRIVATE_KEY` for the
-REALITY private key corresponding to the client's `PUBLIC_KEY`.
+Both inbounds share the existing four `UUID-8001`, `UUID-8003`, `UUID-8004`, and
+`UUID-8005` fields with the clients so `auth_user` routing stays identical across
+VLESS-REALITY and Hysteria2 without adding extra Bitwarden fields. VLESS-REALITY
+uses the existing `PRIVATE_KEY` corresponding to the client's `PUBLIC_KEY`.
+Hysteria2 reuses those four UUID fields as per-user `password` values and uses
+`/etc/sing-box/bin/tls.cer` and `/etc/sing-box/bin/tls.key` on the VPS (with
+ALPN `h3` and default BBR congestion control). Because sing-box 1.14 enables
+Chrome QUIC parroting by default on Hysteria2 clients, use an ECDSA or RSA
+certificate (not Ed25519) on the VPS, and open TCP `39528` and UDP `59528` in
+the firewall. Remove any stale `VLESS-REALITY-9528.json` from `conf/` so `-C`
+does not load both old and new VLESS inbounds.
 The base server template reads the shared SOCKS credentials from the existing
 `oxylabs:residential-ip` item's custom field `SERVER`, `login.username`, and
 `login.password`. These values are used by all four outbounds (ports 8001, 8003,
@@ -298,8 +310,11 @@ Validate the rendered server with the manually installed compatible engine:
   -C ~/.config/sing-box/server/conf
 ```
 
-This direct check uses `/var/log/sing-box/access.log`, so it may need suitable
-filesystem permissions. Keep diagnostics local/private. Checks do not prove key
+This direct check uses `/var/log/sing-box/access.log` and reads
+`/etc/sing-box/bin/tls.cer` and `/etc/sing-box/bin/tls.key`, so it requires
+those files and suitable filesystem permissions on the host (on a workstation
+without VPS cert files, the mock test stubs an ephemeral ECDSA keypair in a
+scratch copy). Keep diagnostics local/private. Checks do not prove key
 pair correspondence or remote connectivity. Never add rendered files back to
 chezmoi or Git.
 

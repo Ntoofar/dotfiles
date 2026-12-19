@@ -71,21 +71,28 @@ dependency lifecycle scripts merely to validate a documentation/source change.
 - Store credential values in Bitwarden. Use native chezmoi `bitwarden` template
   calls and safe JSON/YAML escaping; do not introduce custom renderers or a
   credential-reference file without an explicit design request.
-- Sing-box source: `dot_config/private_sing-box/private_config.json.tmpl`.
+- Sing-box sources: `dot_config/private_sing-box/private_config.json.tmpl`
+  (desktop) and `private_config.ios.json.tmpl` (iOS).
   Item `proxy:sing-box` supplies fields `UUID-8001`, `UUID-8003`, `UUID-8004`,
-  `UUID-8005`, `SERVER`, and `PUBLIC_KEY`. Validate schema compatibility whenever
-  the manual executable version or template changes.
+  `UUID-8005`, `SERVER`, and `PUBLIC_KEY` (VLESS-REALITY on port `39528`;
+  Hysteria2 reuses the four UUID fields as passwords on port `59528` with
+  `server_name: "www.bing.com"` and `insecure: true`). Validate schema
+  compatibility whenever the manual executable version or template changes.
   Preserve the reference profile's JSONC comments and formatting during
   migration; replace credential literals only. Test both parsed settings and
   complete mock-rendered text against the sanitized JSONC fixture.
   Server sources live in `dot_config/private_sing-box/private_server/` and render
-  under `~/.config/sing-box/server`. They share the UUID fields and also require
-  the existing `PRIVATE_KEY` for REALITY. Do not invent additional vault fields.
+  under `~/.config/sing-box/server` (ready to copy directly to the VPS):
+  `config.json`, `conf/VLESS-REALITY-x9528.json` (port `39528`, also requires
+  existing `PRIVATE_KEY`), and `conf/Hysteria2-x9528.json` (port `59528`, reuses
+  `UUID-8001`..`UUID-8005` and keeps `/etc/sing-box/bin/tls.{cer,key}`).
+  Do not invent additional vault fields.
   The base server template reads custom field `SERVER` and the shared
   `login.username`/`login.password` from `oxylabs:residential-ip` for all four
   SOCKS outbounds. Keep ports unchanged and JSON-escape all three values.
-  Preserve both server files' formatting and routing;
-  check `config.json` with `conf/*.json` together. No service/deployment action.
+  Preserve server files' formatting and routing;
+  check `config.json` with `conf/*.json` together (stubbing VPS TLS paths only
+  in an isolated scratch copy for local checks). No service/deployment action.
 - Glab source: `dot_config/private_glab-cli/private_config.yml.tmpl`.
   Items `token:gitlab-pat` and `token:gitblue-pat` supply `login.password` for
   `gitlab.transwarp.io` and `gitblue.transwarp.io`. Keep per-host tokens separate;

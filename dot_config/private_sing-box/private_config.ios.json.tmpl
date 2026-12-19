@@ -382,7 +382,7 @@
       "type": "vless",
       "tag": "res-us-48-47-1-98-8004",
       "server": {{ index $fields "SERVER" | toJson }},
-      "server_port": 19528,
+      "server_port": 39528,
       "uuid": {{ index $fields "UUID-8004" | toJson }},
       "flow": "xtls-rprx-vision",
       "tls": {
@@ -410,7 +410,7 @@
       "type": "vless",
       "tag": "relay-48-47-1-98-8004",
       "server": {{ index $fields "SERVER" | toJson }},
-      "server_port": 19528,
+      "server_port": 39528,
       "uuid": {{ index $fields "UUID-8004" | toJson }},
       "flow": "xtls-rprx-vision",
       "tls": {
@@ -432,7 +432,7 @@
       "type": "vless",
       "tag": "res-us-48-47-3-96-8005",
       "server": {{ index $fields "SERVER" | toJson }},
-      "server_port": 19528,
+      "server_port": 39528,
       "uuid": {{ index $fields "UUID-8005" | toJson }},
       "flow": "xtls-rprx-vision",
       "tls": {
@@ -453,7 +453,7 @@
       "type": "vless",
       "tag": "relay-48-47-3-96-8005",
       "server": {{ index $fields "SERVER" | toJson }},
-      "server_port": 19528,
+      "server_port": 39528,
       "uuid": {{ index $fields "UUID-8005" | toJson }},
       "flow": "xtls-rprx-vision",
       "tls": {
@@ -468,6 +468,57 @@
           "public_key": {{ index $fields "PUBLIC_KEY" | toJson }},
           "short_id": "29fc1d3f0f709971"
         }
+      },
+      "detour": "auto-us"
+    },
+
+    {
+      "type": "hysteria2",
+      "tag": "hy2-us-48-47-1-98-8004",
+      "server": {{ index $fields "SERVER" | toJson }},
+      "server_port": 59528,
+      "password": {{ index $fields "UUID-8004" | toJson }},
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "hy2-relay-48-47-1-98-8004",
+      "server": {{ index $fields "SERVER" | toJson }},
+      "server_port": 59528,
+      "password": {{ index $fields "UUID-8004" | toJson }},
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      },
+      "detour": "auto-us"
+    },
+    {
+      "type": "hysteria2",
+      "tag": "hy2-us-48-47-3-96-8005",
+      "server": {{ index $fields "SERVER" | toJson }},
+      "server_port": 59528,
+      "password": {{ index $fields "UUID-8005" | toJson }},
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "hy2-relay-48-47-3-96-8005",
+      "server": {{ index $fields "SERVER" | toJson }},
+      "server_port": 59528,
+      "password": {{ index $fields "UUID-8005" | toJson }},
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
       },
       "detour": "auto-us"
     },
@@ -498,6 +549,12 @@
 
         "res-us-48-47-3-96-8005",
         "res-us-48-47-1-98-8004",
+
+        "hy2-relay-48-47-3-96-8005",
+        "hy2-relay-48-47-1-98-8004",
+
+        "hy2-us-48-47-3-96-8005",
+        "hy2-us-48-47-1-98-8004",
 
         "R6-1|US", "R6-2|US", "R6-3|US", "R6-4|US", "R6-5|US",
         "auto-us"

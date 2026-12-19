@@ -1,10 +1,10 @@
 {
   "inbounds": [
     {
-      "tag": "VLESS-REALITY-9528",
+      "tag": "VLESS-REALITY-x9528",
       "type": "vless",
       "listen": "::",
-      "listen_port": 9528,
+      "listen_port": 39528,
       "users": [
         {
           "name": "res-us-12-12-100-99-8001",
@@ -38,7 +38,7 @@
           },
           "private_key": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI",
           "short_id": [
-            ""
+            "29fc1d3f0f709971"
           ]
         }
       }

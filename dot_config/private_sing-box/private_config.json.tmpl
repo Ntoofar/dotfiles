@@ -1047,7 +1047,7 @@
       "type": "vless",
       "tag": "res-us-12-12-100-99-8001",
       "server": {{ index $fields "SERVER" | toJson }},
-      "server_port": 19528,
+      "server_port": 39528,
       "uuid": {{ index $fields "UUID-8001" | toJson }},
       "flow": "xtls-rprx-vision",
       "tls": {
@@ -1075,7 +1075,7 @@
       "type": "vless",
       "tag": "relay-12-12-100-99-8001",
       "server": {{ index $fields "SERVER" | toJson }},
-      "server_port": 19528,
+      "server_port": 39528,
       "uuid": {{ index $fields "UUID-8001" | toJson }},
       "flow": "xtls-rprx-vision",
       "tls": {
@@ -1097,7 +1097,7 @@
       "type": "vless",
       "tag": "res-us-9-249-28-164-8003",
       "server": {{ index $fields "SERVER" | toJson }},
-      "server_port": 19528,
+      "server_port": 39528,
       "uuid": {{ index $fields "UUID-8003" | toJson }},
       "flow": "xtls-rprx-vision",
       "tls": {
@@ -1125,7 +1125,7 @@
       "type": "vless",
       "tag": "relay-9-249-28-164-8003",
       "server": {{ index $fields "SERVER" | toJson }},
-      "server_port": 19528,
+      "server_port": 39528,
       "uuid": {{ index $fields "UUID-8003" | toJson }},
       "flow": "xtls-rprx-vision",
       "tls": {
@@ -1147,7 +1147,7 @@
       "type": "vless",
       "tag": "res-us-48-47-1-98-8004",
       "server": {{ index $fields "SERVER" | toJson }},
-      "server_port": 19528,
+      "server_port": 39528,
       "uuid": {{ index $fields "UUID-8004" | toJson }},
       "flow": "xtls-rprx-vision",
       "tls": {
@@ -1175,7 +1175,7 @@
       "type": "vless",
       "tag": "relay-48-47-1-98-8004",
       "server": {{ index $fields "SERVER" | toJson }},
-      "server_port": 19528,
+      "server_port": 39528,
       "uuid": {{ index $fields "UUID-8004" | toJson }},
       "flow": "xtls-rprx-vision",
       "tls": {
@@ -1197,7 +1197,7 @@
       "type": "vless",
       "tag": "res-us-48-47-3-96-8005",
       "server": {{ index $fields "SERVER" | toJson }},
-      "server_port": 19528,
+      "server_port": 39528,
       "uuid": {{ index $fields "UUID-8005" | toJson }},
       "flow": "xtls-rprx-vision",
       "tls": {
@@ -1218,7 +1218,7 @@
       "type": "vless",
       "tag": "relay-48-47-3-96-8005",
       "server": {{ index $fields "SERVER" | toJson }},
-      "server_port": 19528,
+      "server_port": 39528,
       "uuid": {{ index $fields "UUID-8005" | toJson }},
       "flow": "xtls-rprx-vision",
       "tls": {
@@ -1233,6 +1233,108 @@
           "public_key": {{ index $fields "PUBLIC_KEY" | toJson }},
           "short_id": "29fc1d3f0f709971"
         }
+      },
+      "detour": "auto-all"
+    },
+
+    // res proxy (hysteria2)
+    {
+      "type": "hysteria2",
+      "tag": "hy2-us-12-12-100-99-8001",
+      "server": {{ index $fields "SERVER" | toJson }},
+      "server_port": 59528,
+      "password": {{ index $fields "UUID-8001" | toJson }},
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "hy2-relay-12-12-100-99-8001",
+      "server": {{ index $fields "SERVER" | toJson }},
+      "server_port": 59528,
+      "password": {{ index $fields "UUID-8001" | toJson }},
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      },
+      "detour": "auto-all"
+    },
+    {
+      "type": "hysteria2",
+      "tag": "hy2-us-9-249-28-164-8003",
+      "server": {{ index $fields "SERVER" | toJson }},
+      "server_port": 59528,
+      "password": {{ index $fields "UUID-8003" | toJson }},
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "hy2-relay-9-249-28-164-8003",
+      "server": {{ index $fields "SERVER" | toJson }},
+      "server_port": 59528,
+      "password": {{ index $fields "UUID-8003" | toJson }},
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      },
+      "detour": "auto-all"
+    },
+    {
+      "type": "hysteria2",
+      "tag": "hy2-us-48-47-1-98-8004",
+      "server": {{ index $fields "SERVER" | toJson }},
+      "server_port": 59528,
+      "password": {{ index $fields "UUID-8004" | toJson }},
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "hy2-relay-48-47-1-98-8004",
+      "server": {{ index $fields "SERVER" | toJson }},
+      "server_port": 59528,
+      "password": {{ index $fields "UUID-8004" | toJson }},
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      },
+      "detour": "auto-all"
+    },
+    {
+      "type": "hysteria2",
+      "tag": "hy2-us-48-47-3-96-8005",
+      "server": {{ index $fields "SERVER" | toJson }},
+      "server_port": 59528,
+      "password": {{ index $fields "UUID-8005" | toJson }},
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "hy2-relay-48-47-3-96-8005",
+      "server": {{ index $fields "SERVER" | toJson }},
+      "server_port": 59528,
+      "password": {{ index $fields "UUID-8005" | toJson }},
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
       },
       "detour": "auto-all"
     },
@@ -1302,6 +1404,16 @@
         "res-us-48-47-1-98-8004",
         "res-us-12-12-100-99-8001",
         "res-us-9-249-28-164-8003",
+
+        "hy2-relay-48-47-3-96-8005",
+        "hy2-relay-48-47-1-98-8004",
+        "hy2-relay-12-12-100-99-8001",
+        "hy2-relay-9-249-28-164-8003",
+
+        "hy2-us-48-47-3-96-8005",
+        "hy2-us-48-47-1-98-8004",
+        "hy2-us-12-12-100-99-8001",
+        "hy2-us-9-249-28-164-8003",
 
         "R1-0|HK", "R1-1|HK",
         "R2-1|HK", "R2-2|HK", "R2-3|HK", "R2-4|HK", "R2-5|HK", "R2-6|HK",
@@ -1520,7 +1632,7 @@
         "type": "remote",
         "format": "binary",
         "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs",
-        "initial_path": "{{ .chezmoi.homeDir }}/.config/sing-box/rule-set/rule-set/geoip-cn.srs",
+        "initial_path": "{{ .chezmoi.homeDir }}/.config/sing-box/rule-set/geoip-cn.srs",
         "http_client": "rule-set-downloader",
         "update_interval": "1d"
       },
